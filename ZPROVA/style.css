@@ -1,0 +1,218 @@
+:root {
+    --verde: #2e8b57;
+    --verde-claro: #e6f6ef;
+    --texto: #123;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--verde-claro);
+    font-family: Inter, system-ui, Arial, sans-serif;
+    color: var(--texto)
+}
+
+body {
+    max-width: 820px;
+    margin: 28px auto;
+    padding: 24px;
+}
+
+/* Cabeçalho */
+h1 {
+    margin: 0 0 16px 0;
+    font-size: 1.6rem;
+    color: var(--branco);
+    background: var(--verde);
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* campo rápido + botão adicionar */
+#novaTarefa {
+    width: calc(100% - 110px);
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    outline: none;
+    background: var(--branco)
+}
+
+#adicionarTarefa {
+    margin-left: 8px;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: none;
+    background: var(--verde);
+    color: var(--branco);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: transform .08s, opacity .12s;
+}
+
+#adicionarTarefa:active {
+    transform: translateY(1px)
+}
+
+#adicionarTarefa:hover {
+    opacity: 0.95
+}
+
+/* formulário (escondido por padrão — mostrado via JS) */
+#formArea {
+    display: none;
+    /* permanece oculto até o botão adicionar abrir via script */
+    margin-top: 14px;
+    background: var(--branco);
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 6px 18px rgba(18, 50, 30, 0.06);
+}
+
+/* Inputs dentro do form */
+label {
+    display: block;
+    font-size: 0.9rem;
+    color: #234;
+    margin-top: 8px
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+    margin-top: 6px;
+    background: #fff;
+    transition: box-shadow .12s, border-color .12s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 4px 12px rgba(46, 139, 87, 0.08);
+}
+
+textarea {
+    min-height: 70px;
+    resize: vertical
+}
+
+/* botões do form */
+#salvarTarefa,
+#cancelarTarefa {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+#salvarTarefa {
+    background: var(--verde);
+    color: var(--branco)
+}
+
+#cancelarTarefa {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.04)
+}
+
+/* lista de tarefas */
+#listaTarefas {
+    list-style: none;
+    padding: 0;
+    margin-top: 14px
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--branco);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 6px solid var(--verde);
+    box-shadow: 0 6px 16px rgba(18, 50, 30, 0.04);
+    margin-bottom: 10px;
+}
+
+.task-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+    color: #0b3b2a
+}
+
+.task-info p {
+    margin: 0;
+    color: #345;
+    font-size: 0.95rem
+}
+
+.task-meta {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #456
+}
+
+.tag {
+    background: var(--verde-claro);
+    color: var(--verde);
+    padding: 4px 8px;
+    border-radius: 999px;
+    margin-right: 8px;
+    font-weight: 600
+}
+
+/* controles */
+.controls {
+    display: flex;
+    gap: 8px
+}
+
+.controls button {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #f6f6f6
+}
+
+.controls button:hover {
+    opacity: 0.9
+}
+
+/* responsivo */
+@media (max-width:520px) {
+    #novaTarefa {
+        width: 100%;
+        display: block;
+        margin-bottom: 8px
+    }
+
+    #adicionarTarefa {
+        width: 100%
+    }
+
+    .task-card {
+        flex-direction: column;
+        align-items: stretch
+    }
+}

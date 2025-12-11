@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Minha Lista de Tarefas</h1>
+
+    <input type="text" id="novaTarefa" placeholder="Digite um título rápido (opcional)">
+    <button id="adicionarTarefa">Adicionar</button>
+
+    <div id="formArea">
+        <label>Título
+            <input type="text" id="tituloInput" placeholder="Título da tarefa">
+        </label>
+
+        <label>Descrição
+            <textarea id="descricaoInput" placeholder="Descreva a tarefa..."></textarea>
+        </label>
+
+        <label>Tag
+            <select id="tagSelect">
+                <option value="Pessoal">Pessoal</option>
+                <option value="Trabalho">Trabalho</option>
+                <option value="Urgente">Urgente</option>
+                <option value="nova">+ Criar nova tag...</option>
+            </select>
+        </label>
+
+        <div id="novaTagArea" style="display:none; margin-top:8px;">
+            <label>Nova tag
+                <input type="text" id="novaTagInput" placeholder="Nome da nova tag">
+            </label>
+        </div>
+
+        <label>Data
+            <input type="date" id="dataInput">
+        </label>
+
+        <div style="margin-top:10px;">
+            <button id="salvarTarefa">Salvar</button>
+            <button id="cancelarTarefa">Cancelar</button>
+        </div>
+    </div>
+
+    <ul id="listaTarefas" style="list-style:none; padding:0; margin-top:10px;"></ul>
+
+    <script>
+        let novaTarefaInput = document.getElementById("novaTarefa");
+        let adicionarTarefaBotao = document.getElementById("adicionarTarefa");
+        let listaTarefasUl = document.getElementById("listaTarefas");
+
+        // Form elements
+        let formArea = document.getElementById("formArea");
+        let tituloInput = document.getElementById("tituloInput");
+        let descricaoInput = document.getElementById("descricaoInput");
+        let tagSelect = document.getElementById("tagSelect");
+        let novaTagArea = document.getElementById("novaTagArea");
+        let novaTagInput = document.getElementById("novaTagInput");
+        let dataInput = document.getElementById("dataInput");
+        let salvarTarefaBtn = document.getElementById("salvarTarefa");
+        let cancelarTarefaBtn = document.getElementById("cancelarTarefa");
+
+        // Abre o formulário ao clicar em "Adicionar"
+        adicionarTarefaBotao.addEventListener("click", function () {
+            formArea.style.display = "block";
+            // pré-preenche o título com o texto rápido, se houver
+            if (novaTarefaInput.value.trim() !== "") {
+                tituloInput.value = novaTarefaInput.value.trim();
+            } else {
+                tituloInput.value = "";
+            }
+            descricaoInput.value = "";
+            novaTagInput.value = "";
+            novaTagArea.style.display = "none";
+            tagSelect.value = "Pessoal";
+            dataInput.value = "";
+            tituloInput.focus();
+        });
+
+        // Mostra campo para criar nova tag se selecionado
+        tagSelect.addEventListener("change", function () {
+            if (tagSelect.value === "nova") {
+                novaTagArea.style.display = "block";
+                novaTagInput.focus();
+            } else {
+                novaTagArea.style.display = "none";
+            }
+        });
+
+        // Cancelar: esconder form e limpar campo rápido
+        cancelarTarefaBtn.addEventListener("click", function () {
+            formArea.style.display = "none";
+            novaTarefaInput.value = "";
+        });
+
+        // Salvar tarefa
+        salvarTarefaBtn.addEventListener("click", function () {
+            let titulo = tituloInput.value.trim();
+            let descricao = descricaoInput.value.trim();
+            let tag = tagSelect.value;
+            let data = dataInput.value;
+
+            if (tag === "nova") {
+                let novaTagNome = novaTagInput.value.trim();
+                if (novaTagNome === "") {
+                    alert("Informe o nome da nova tag ou escolha uma existente.");
+                    novaTagInput.focus();
+                    return;
+                }
+                // adiciona nova tag ao select para próximas tarefas
+                let opt = document.createElement("option");
+                opt.value = novaTagNome;
+                opt.textContent = novaTagNome;
+                // insere antes da opção "nova"
+                tagSelect.insertBefore(opt, tagSelect.querySelector('option[value="nova"]'));
+                tag = novaTagNome;
+            }
+
+            if (titulo === "") {
+                alert("O título é obrigatório.");
+                tituloInput.focus();
+                return;
+            }
+
+            // cria o cartão da tarefa
+            let novaTarefaLi = document.createElement("li");
+            novaTarefaLi.className = "task-card";
+
+            let infoDiv = document.createElement("div");
+            infoDiv.className = "task-info";
+
+            let h3 = document.createElement("h3");
+            h3.textContent = titulo;
+            infoDiv.appendChild(h3);
+
+            if (descricao !== "") {
+                let p = document.createElement("p");
+                p.textContent = descricao;
+                infoDiv.appendChild(p);
+            }
+
+            let metaDiv = document.createElement("div");
+            metaDiv.className = "task-meta";
+
+            if (tag) {
+                let spanTag = document.createElement("span");
+                spanTag.className = "tag";
+                spanTag.textContent = tag;
+                metaDiv.appendChild(spanTag);
+            }
+
+            if (data) {
+                let spanData = document.createElement("span");
+                // formata data para dd/mm/aaaa
+                let dt = new Date(data + "T00:00:00");
+                let formatted = dt.toLocaleDateString('pt-BR');
+                spanData.textContent = formatted;
+                metaDiv.appendChild(spanData);
+            }
+
+            infoDiv.appendChild(metaDiv);
+
+            let controlsDiv = document.createElement("div");
+            controlsDiv.className = "controls";
+
+            let removerBotao = document.createElement("button");
+            removerBotao.textContent = "Remover";
+            removerBotao.addEventListener("click", function () {
+                listaTarefasUl.removeChild(novaTarefaLi);
+            });
+
+            controlsDiv.appendChild(removerBotao);
+
+            novaTarefaLi.appendChild(infoDiv);
+            novaTarefaLi.appendChild(controlsDiv);
+
+            listaTarefasUl.appendChild(novaTarefaLi);
+
+            // limpa e esconde form
+            formArea.style.display = "none";
+            novaTarefaInput.value = "";
+            tituloInput.value = "";
+            descricaoInput.value = "";
+            novaTagInput.value = "";
+            dataInput.value = "";
+        });
+    </script>
+    
+</body>
+</html>
